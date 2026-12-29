@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="SmsBoomber.Views.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:controls="clr-namespace:SmsBoomber.Controls"
+    xmlns:ios="clr-namespace:Microsoft.Maui.Controls.PlatformConfiguration.iOSSpecific;assembly=Microsoft.Maui.Controls"
+    xmlns:vm="clr-namespace:SmsBoomber.ViewModels"
+    x:DataType="vm:MainViewModel"
+    ios:Page.UseSafeArea="True"
+    BackgroundColor="{DynamicResource BgDeep}"
+    Shell.NavBarIsVisible="False">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <Thickness x:Key="HeaderBlockMargin">0,32,0,12</Thickness>
+            <Thickness x:Key="InputInnerPadding">16,0,4,0</Thickness>
+            <Thickness x:Key="ErrorLabelMargin">4,0,0,0</Thickness>
+            <Thickness x:Key="SectionTopMargin">0,12,0,0</Thickness>
+            <x:Double x:Key="IconStrokeThickness">1.75</x:Double>
+            <x:Double x:Key="FooterLabelOpacity">0.6</x:Double>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid>
+        <!-- A) DEPTH BACKGROUND -->
+        <controls:DepthBackground
+            x:Name="AmbientBackground"
+            Intensity="1.0" />
+
+        <Grid
+            RowDefinitions="*,Auto"
+            MaximumWidthRequest="{StaticResource MaxContentWidth}"
+            HorizontalOptions="Fill"
+            VerticalOptions="Fill">
+
+            <ScrollView Grid.Row="0">
+                <VerticalStackLayout
+                    Padding="{StaticResource PagePadding}"
+                    Spacing="{StaticResource Space20}">
+
+                    <!-- B) HERO / HEADER -->
+                    <VerticalStackLayout
+                        x:Name="HeaderBlock"
+                        Margin="{StaticResource HeaderBlockMargin}"
+                        Spacing="{StaticResource Space16}">
+                        <controls:StatusPill
+                            x:Name="HeaderStatusPill"
+                            HorizontalOptions="Start"
+                            IsPulsing="True"
+                            Status="{Binding Status}"
+                            Text="{Binding HeaderStatusText}" />
+
+                        <Label
+                            Style="{StaticResource DisplayLabelStyle}"
+                            Text="{Binding HeroTitle}" />
+
+                        <Label
+                            Style="{StaticResource CaptionLabelStyle}"
+                            Text="{Binding HeroSubtitle}"
+                            TextColor="{DynamicResource TextSecondary}" />
+                    </VerticalStackLayout>
+
+                    <!-- C) INPUT CARD -->
+                    <VerticalStackLayout
+                        x:Name="InputBlock"
+                        Spacing="{StaticResource Space8}">
+                        <controls:GlassCard
+                            x:Name="InputCard"
+                            HeightRequest="{StaticResource InputCardHeight}"
+                            CornerRadius="{StaticResource RadiusMd}"
+                            Padding="{StaticResource InputCardPadding}"
+                            GlowColor="{DynamicResource AccentGlow}"
+                            IsError="{Binding HasError}">
+                            <Grid
+                                ColumnDefinitions="Auto,*"
+                                VerticalOptions="Fill"
+                                Padding="{StaticResource InputInnerPadding}">
+                                <Path
+                                    Grid.Column="0"
+                                    WidthRequest="{StaticResource IconSizeMd}"
+                                    HeightRequest="{StaticResource IconSizeMd}"
+                                    Aspect="Uniform"
+                                    Stroke="{DynamicResource TextSecondaryBrush}"
+                                    StrokeThickness="{StaticResource IconStrokeThickness}"
+                                    StrokeLineCap="Round"
+                                    StrokeLineJoin="Round"
+                                    VerticalOptions="Center"
+                                    Data="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+
+                                <Entry
+                                    x:Name="InputEntry"
+                                    Grid.Column="1"
+                                    Margin="{StaticResource EntryMargin}"
+                                    Text="{Binding InputText, Mode=TwoWay}"
+                                    Placeholder="{Binding InputPlaceholder}"
+                                    Keyboard="Numeric"
+                                    MaxLength="15"
+                                    ClearButtonVisibility="WhileEditing"
+                                    HorizontalOptions="Fill"
+                                    VerticalOptions="Fill"
+                                    VerticalTextAlignment="Center"
+                                    Focused="OnInputFocused"
+                                    Unfocused="OnInputUnfocused"
+                                    SemanticProperties.Description="Identifier input field" />
+                            </Grid>
+                        </controls:GlassCard>
+
+                        <Label
+                            Style="{StaticResource CaptionLabelStyle}"
+                            Text="{Binding ErrorMessage}"
+                            TextColor="{DynamicResource Danger}"
+                            IsVisible="{Binding HasError}"
+                            Margin="{StaticResource ErrorLabelMargin}" />
+                    </VerticalStackLayout>
+
+                    <!-- D) PRIMARY BUTTON -->
+                    <ContentView
+                        x:Name="PrimaryActionBlock"
+                        Margin="{StaticResource SectionTopMargin}">
+                        <controls:NeonButton
+                            Text="{Binding PrimaryActionText}"
+                            BusyText="{Binding BusyActionText}"
+                            Command="{Binding StartCommand}"
+                            IsBusy="{Binding IsBusy}"
+                            GradientStart="{DynamicResource AccentStart}"
+                            GradientEnd="{DynamicResource AccentEnd}"
+                            GlowColor="{DynamicResource AccentGlow}" />
+                    </ContentView>
+
+                    <!-- E) SECONDARY BUTTON -->
+                    <ContentView x:Name="SecondaryActionBlock">
+                        <controls:GhostButton
+                            Text="{Binding SecondaryActionText}"
+                            Command="{Binding StopCommand}" />
+                    </ContentView>
+
+                    <!-- F) STATUS PILL -->
+                    <ContentView
+                        x:Name="StatusBlock"
+                        Margin="{StaticResource SectionTopMargin}"
+                        HorizontalOptions="Center">
+                        <controls:StatusPill
+                            x:Name="BottomStatusPill"
+                            Text="{Binding StatusText, Mode=TwoWay}"
+                            Status="{Binding Status}"
+                            IsPulsing="True" />
+                    </ContentView>
+
+                </VerticalStackLayout>
+            </ScrollView>
+
+            <!-- G) FOOTER -->
+            <ContentView
+                x:Name="FooterBlock"
+                Grid.Row="1"
+                Margin="{StaticResource FooterMargin}"
+                HorizontalOptions="Center">
+                <Border
+                    Padding="{StaticResource FooterChipPadding}"
+                    BackgroundColor="{DynamicResource SurfaceGlass}"
+                    Stroke="{DynamicResource StrokeTopBrush}"
+                    StrokeThickness="{StaticResource HairlineStroke}">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="{StaticResource CornerRadiusPill}" />
+                    </Border.StrokeShape>
+                    <Label
+                        Style="{StaticResource CaptionLabelStyle}"
+                        Text="{Binding FooterText}"
+                        TextColor="{DynamicResource TextMuted}"
+                        Opacity="{StaticResource FooterLabelOpacity}" />
+                </Border>
+            </ContentView>
+
+        </Grid>
+    </Grid>
+
+</ContentPage>

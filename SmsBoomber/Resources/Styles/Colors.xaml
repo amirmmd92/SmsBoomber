@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- Deep Space / Liquid Obsidian Palette -->
+    <Color x:Key="BgDeep">#0A0B0F</Color>
+    <Color x:Key="BgBase">#12141A</Color>
+    <Color x:Key="SurfaceRaised">#1B1E26</Color>
+    <Color x:Key="SurfaceDisabled">#2A2D36</Color>
+    <Color x:Key="SurfaceGlass">#20FFFFFF</Color>
+
+    <Color x:Key="StrokeTop">#33FFFFFF</Color>
+    <Color x:Key="StrokeTopStrong">#40FFFFFF</Color>
+    <Color x:Key="StrokeBottom">#1A000000</Color>
+    <Color x:Key="StrokeBottomStrong">#40000000</Color>
+    <Color x:Key="ShadowHighlight">#28F5F5F7</Color>
+    <Color x:Key="ShadowDark">#BF040508</Color>
+
+    <Color x:Key="TextPrimary">#F5F5F7</Color>
+    <Color x:Key="TextSecondary">#A0A4B0</Color>
+    <Color x:Key="TextMuted">#6B7080</Color>
+
+    <Color x:Key="AccentStart">#FF2E63</Color>
+    <Color x:Key="AccentEnd">#FF9A3C</Color>
+    <Color x:Key="AccentGlow">#66FF2E63</Color>
+    <Color x:Key="AmbientPurple">#5E2BFF</Color>
+
+    <Color x:Key="Success">#2EE59D</Color>
+    <Color x:Key="Danger">#FF4D6D</Color>
+    <Color x:Key="Divider">#1FFFFFFF</Color>
+    <Color x:Key="TransparentColor">Transparent</Color>
+
+    <!-- Solid Brushes (DynamicResource-friendly) -->
+    <SolidColorBrush x:Key="BgDeepBrush" Color="{StaticResource BgDeep}" />
+    <SolidColorBrush x:Key="BgBaseBrush" Color="{StaticResource BgBase}" />
+    <SolidColorBrush x:Key="SurfaceRaisedBrush" Color="{StaticResource SurfaceRaised}" />
+    <SolidColorBrush x:Key="SurfaceDisabledBrush" Color="{StaticResource SurfaceDisabled}" />
+    <SolidColorBrush x:Key="SurfaceGlassBrush" Color="{StaticResource SurfaceGlass}" />
+
+    <SolidColorBrush x:Key="StrokeTopBrush" Color="{StaticResource StrokeTop}" />
+    <SolidColorBrush x:Key="StrokeBottomBrush" Color="{StaticResource StrokeBottom}" />
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="{StaticResource TextPrimary}" />
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="{StaticResource TextSecondary}" />
+    <SolidColorBrush x:Key="TextMutedBrush" Color="{StaticResource TextMuted}" />
+
+    <SolidColorBrush x:Key="AccentStartBrush" Color="{StaticResource AccentStart}" />
+    <SolidColorBrush x:Key="AccentEndBrush" Color="{StaticResource AccentEnd}" />
+    <SolidColorBrush x:Key="AccentGlowBrush" Color="{StaticResource AccentGlow}" />
+    <SolidColorBrush x:Key="SuccessBrush" Color="{StaticResource Success}" />
+    <SolidColorBrush x:Key="DangerBrush" Color="{StaticResource Danger}" />
+    <SolidColorBrush x:Key="DividerBrush" Color="{StaticResource Divider}" />
+    <SolidColorBrush x:Key="ShadowHighlightBrush" Color="{StaticResource ShadowHighlight}" />
+    <SolidColorBrush x:Key="ShadowDarkBrush" Color="{StaticResource ShadowDark}" />
+
+</ResourceDictionary>

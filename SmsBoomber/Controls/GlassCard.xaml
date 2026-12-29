@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    x:Class="SmsBoomber.Controls.GlassCard"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <ContentView.ControlTemplate>
+        <ControlTemplate>
+            <!-- Dual-shadow extrusion uses 2 nested Borders inside ControlTemplate so GlassCard's Content
+                 flows naturally into ContentPresenter without colliding with ContentProperty during XAML load. -->
+            <Border
+                x:Name="OuterShadowLayer"
+                BackgroundColor="{DynamicResource SurfaceRaised}"
+                StrokeThickness="0"
+                Shadow="{DynamicResource RaisedShadow}">
+                <Border.StrokeShape>
+                    <RoundRectangle x:Name="OuterRoundRect" CornerRadius="{StaticResource CornerRadiusMd}" />
+                </Border.StrokeShape>
+
+                <Border
+                    x:Name="InnerGlassLayer"
+                    Margin="1"
+                    BackgroundColor="{DynamicResource SurfaceGlass}"
+                    Stroke="{DynamicResource CardSpecularStroke}"
+                    StrokeThickness="1"
+                    Shadow="{DynamicResource RaisedHighlightShadow}">
+                    <Border.StrokeShape>
+                        <RoundRectangle x:Name="InnerRoundRect" CornerRadius="{StaticResource CornerRadiusMd}" />
+                    </Border.StrokeShape>
+
+                    <ContentPresenter />
+                </Border>
+            </Border>
+        </ControlTemplate>
+    </ContentView.ControlTemplate>
+
+</ContentView>

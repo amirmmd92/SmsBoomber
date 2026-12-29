@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    x:Class="SmsBoomber.Controls.StatusPill"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:controls="clr-namespace:SmsBoomber.Controls"
+    x:Name="Root"
+    x:DataType="controls:StatusPill">
+
+    <Border
+        Padding="{StaticResource PillPadding}"
+        BackgroundColor="{DynamicResource SurfaceGlass}"
+        Stroke="{DynamicResource StrokeTopBrush}"
+        StrokeThickness="{StaticResource HairlineStroke}"
+        HorizontalOptions="Center"
+        SemanticProperties.Description="{Binding Source={x:Reference Root}, Path=Text}">
+        <Border.StrokeShape>
+            <RoundRectangle CornerRadius="{StaticResource CornerRadiusPill}" />
+        </Border.StrokeShape>
+
+        <HorizontalStackLayout
+            Spacing="{StaticResource Space8}"
+            VerticalOptions="Center">
+            <Border
+                x:Name="StatusDot"
+                WidthRequest="{StaticResource StatusDotSize}"
+                HeightRequest="{StaticResource StatusDotSize}"
+                StrokeThickness="0"
+                BackgroundColor="{DynamicResource TextMuted}"
+                VerticalOptions="Center">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="{StaticResource CornerRadiusPill}" />
+                </Border.StrokeShape>
+            </Border>
+
+            <Label
+                x:Name="StatusLabel"
+                Style="{StaticResource MonoCaptionLabelStyle}"
+                Text="{Binding Source={x:Reference Root}, Path=Text}"
+                TextColor="{DynamicResource TextPrimary}"
+                VerticalOptions="Center" />
+        </HorizontalStackLayout>
+    </Border>
+
+</ContentView>

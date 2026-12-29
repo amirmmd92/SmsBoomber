@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- Gradients -->
+    <LinearGradientBrush x:Key="AccentGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="{StaticResource AccentStart}" Offset="0.0" />
+        <GradientStop Color="{StaticResource AccentEnd}" Offset="1.0" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="CardSpecularStroke" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="{StaticResource StrokeTop}" Offset="0.0" />
+        <GradientStop Color="{StaticResource Divider}" Offset="0.22" />
+        <GradientStop Color="{StaticResource TransparentColor}" Offset="0.55" />
+        <GradientStop Color="{StaticResource StrokeBottom}" Offset="1.0" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="ButtonBevelStroke" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="{StaticResource StrokeTopStrong}" Offset="0.0" />
+        <GradientStop Color="{StaticResource TransparentColor}" Offset="0.32" />
+        <GradientStop Color="{StaticResource TransparentColor}" Offset="0.68" />
+        <GradientStop Color="{StaticResource StrokeBottomStrong}" Offset="1.0" />
+    </LinearGradientBrush>
+
+    <!-- Dual-shadow extrusion primitives (max 2 shadow layers per element) -->
+    <Shadow x:Key="RaisedHighlightShadow"
+            Brush="{StaticResource ShadowHighlightBrush}"
+            Offset="-3,-3"
+            Radius="10"
+            Opacity="0.45" />
+
+    <Shadow x:Key="RaisedShadow"
+            Brush="{StaticResource ShadowDarkBrush}"
+            Offset="6,10"
+            Radius="18"
+            Opacity="0.75" />
+
+    <Shadow x:Key="GlowShadow"
+            Brush="{StaticResource AccentGlowBrush}"
+            Offset="0,8"
+            Radius="24"
+            Opacity="0.95" />
+
+    <Shadow x:Key="FocusGlowShadow"
+            Brush="{StaticResource AccentGlowBrush}"
+            Offset="0,0"
+            Radius="24"
+            Opacity="0.95" />
+
+    <Shadow x:Key="PressedGlowShadow"
+            Brush="{StaticResource AccentGlowBrush}"
+            Offset="0,4"
+            Radius="16"
+            Opacity="0.7" />
+
+    <Shadow x:Key="NoShadow"
+            Brush="{StaticResource TransparentColor}"
+            Offset="0,0"
+            Radius="0"
+            Opacity="0" />
+
+</ResourceDictionary>

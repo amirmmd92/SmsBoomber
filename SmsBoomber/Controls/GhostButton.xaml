@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    x:Class="SmsBoomber.Controls.GhostButton"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:controls="clr-namespace:SmsBoomber.Controls"
+    x:Name="Root"
+    x:DataType="controls:GhostButton"
+    HorizontalOptions="Fill">
+
+    <VisualStateManager.VisualStateGroups>
+        <VisualStateGroup x:Name="CommonStates">
+            <VisualState x:Name="Normal">
+                <VisualState.Setters>
+                    <Setter Property="Opacity" Value="1" />
+                    <Setter TargetName="ButtonLabel" Property="VisualElement.IsVisible" Value="True" />
+                    <Setter TargetName="BusyContainer" Property="VisualElement.IsVisible" Value="False" />
+                    <Setter TargetName="BusySpinner" Property="ActivityIndicator.IsRunning" Value="False" />
+                </VisualState.Setters>
+            </VisualState>
+            <VisualState x:Name="Disabled">
+                <VisualState.Setters>
+                    <Setter Property="Opacity" Value="0.45" />
+                    <Setter TargetName="ButtonLabel" Property="VisualElement.IsVisible" Value="True" />
+                    <Setter TargetName="BusyContainer" Property="VisualElement.IsVisible" Value="False" />
+                    <Setter TargetName="BusySpinner" Property="ActivityIndicator.IsRunning" Value="False" />
+                </VisualState.Setters>
+            </VisualState>
+            <VisualState x:Name="Busy">
+                <VisualState.Setters>
+                    <Setter Property="Opacity" Value="1" />
+                    <Setter TargetName="ButtonLabel" Property="VisualElement.IsVisible" Value="False" />
+                    <Setter TargetName="BusyContainer" Property="VisualElement.IsVisible" Value="True" />
+                    <Setter TargetName="BusySpinner" Property="ActivityIndicator.IsRunning" Value="True" />
+                </VisualState.Setters>
+            </VisualState>
+        </VisualStateGroup>
+    </VisualStateManager.VisualStateGroups>
+
+    <Border
+        x:Name="SurfaceBorder"
+        HeightRequest="{StaticResource SecondaryButtonHeight}"
+        HorizontalOptions="Fill"
+        BackgroundColor="Transparent"
+        Stroke="{DynamicResource StrokeTopBrush}"
+        StrokeThickness="{StaticResource HairlineStroke}"
+        SemanticProperties.Description="{Binding Source={x:Reference Root}, Path=Text}">
+        <Border.StrokeShape>
+            <RoundRectangle CornerRadius="{StaticResource CornerRadiusPill}" />
+        </Border.StrokeShape>
+        <Border.GestureRecognizers>
+            <PointerGestureRecognizer
+                PointerPressed="OnPointerPressed"
+                PointerReleased="OnPointerReleased"
+                PointerExited="OnPointerExited" />
+            <TapGestureRecognizer Tapped="OnTapped" />
+        </Border.GestureRecognizers>
+
+        <Grid HorizontalOptions="Fill" VerticalOptions="Fill">
+            <Label
+                x:Name="ButtonLabel"
+                Text="{Binding Source={x:Reference Root}, Path=Text}"
+                TextColor="{DynamicResource TextSecondary}"
+                FontFamily="{StaticResource FontSemiBold}"
+                FontSize="{StaticResource TypeBodySize}"
+                TextTransform="Uppercase"
+                CharacterSpacing="0.5"
+                HorizontalOptions="Center"
+                VerticalOptions="Center" />
+
+            <HorizontalStackLayout
+                x:Name="BusyContainer"
+                IsVisible="False"
+                Spacing="{StaticResource Space8}"
+                HorizontalOptions="Center"
+                VerticalOptions="Center">
+                <ActivityIndicator
+                    x:Name="BusySpinner"
+                    WidthRequest="{StaticResource SpinnerSize}"
+                    HeightRequest="{StaticResource SpinnerSize}"
+                    Color="{DynamicResource TextSecondary}"
+                    IsRunning="False"
+                    VerticalOptions="Center" />
+                <Label
+                    Text="Working…"
+                    TextColor="{DynamicResource TextSecondary}"
+                    FontFamily="{StaticResource FontSemiBold}"
+                    FontSize="{StaticResource TypeBodySize}"
+                    TextTransform="Uppercase"
+                    CharacterSpacing="0.5"
+                    VerticalOptions="Center" />
+            </HorizontalStackLayout>
+        </Grid>
+    </Border>
+
+</ContentView>
